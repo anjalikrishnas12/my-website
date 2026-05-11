@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BookNest Dashboard</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+  <div class="sidebar">
+    <h1 class="logo">📚 BookNest</h1>
+
+    <div class="menu">
+      <a href="#" class="active">Home</a>
+      <a href="#categories">Categories</a>
+      <a href="#favorites">Favorites</a>
+      <a href="#library">My Library</a>
+      <a href="#stats">Stats</a>
+      <a href="#settings">Settings</a>
+    </div>
+  </div>
+
+  <div class="main">
+
+    <div class="topbar">
+      <div>
+        <h2>Good Evening, <span id="user"></span> 👋</h2>
+        <p>Discover your next favorite book</p>
+      </div>
+
+      <input type="text" class="search" placeholder="Search books, authors...">
+    </div>
+
+    <!-- Recommended -->
+    <div class="books-section">
+      <h2>Recommended For You</h2>
+
+      <div class="books">
+
+        <div class="book" onclick="openBook('The Love Hypothesis')">
+          <img src="https://covers.openlibrary.org/b/id/12625291-L.jpg">
+          <h4>The Love Hypothesis</h4>
+          <p>Ali Hazelwood</p>
+        </div>
+
+        <div class="book" onclick="openBook('Beach Read')">
+          <img src="https://m.media-amazon.com/images/I/71kdiN5Y1YL._AC_UF1000,1000_QL80_.jpg">
+          <h4>Beach Read</h4>
+          <p>Emily Henry</p>
+        </div>
+
+        <div class="book" onclick="openBook('It Starts With Us')">
+          <img src="https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1644605295i/60393672.jpg">
+          <h4>It Starts With Us</h4>
+          <p>Colleen Hoover</p>
+        </div>
+
+        <div class="book" onclick="openBook('Verity')">
+          <img src="https://m.media-amazon.com/images/I/911BI3unxzL._UF1000,1000_QL80_.jpg">
+          <h4>Verity</h4>
+          <p>Colleen Hoover</p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Categories -->
+    <div class="books-section" id="categories">
+      <h2>Explore Categories</h2>
+
+      <div class="categories">
+        <div class="category">💖 Romance</div>
+        <div class="category">😂 Comedy</div>
+        <div class="category">🧙 Fantasy</div>
+        <div class="category">😨 Thriller</div>
+        <div class="category">🎭 Drama</div>
+      </div>
+    </div>
+
+    <!-- Favorites -->
+    <div class="books-section" id="favorites">
+      <h2>Favorites</h2>
+
+      <div class="books">
+
+        <div class="book">
+          <img src="https://m.media-amazon.com/images/I/81s0B6NYXML.jpg">
+          <h4>Reminders Of Him</h4>
+          <p>Colleen Hoover</p>
+        </div>
+
+        <div class="book">
+          <img src="https://m.media-amazon.com/images/I/71QKQ9mwV7L.jpg">
+          <h4>The Hating Game</h4>
+          <p>Sally Thorne</p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Library -->
+    <div class="books-section" id="library">
+      <h2>My Library</h2>
+
+      <div class="books">
+
+        <div class="book">
+          <img src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1748450140i/54985743.jpg">
+          <h4>People We Meet On Vacation</h4>
+          <p>Emily Henry</p>
+        </div>
+
+        <div class="book">
+          <img src="https://m.media-amazon.com/images/I/81eB+7+CkUL.jpg">
+          <h4>Love On The Brain</h4>
+          <p>Ali Hazelwood</p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Reader -->
+    <div class="reader-box">
+
+      <h2 id="bookTitle">Select a Book</h2>
+
+      <label>Select Reading Time:</label>
+
+      <select id="timeSelect">
+        <option value="5">5 Minutes</option>
+        <option value="10">10 Minutes</option>
+        <option value="20">20 Minutes</option>
+      </select>
+
+      <button onclick="startTimer()">Start Reading</button>
+
+      <div class="timer" id="timer">00:00</div>
+
+      <p id="bookContent">
+        Your selected book content will appear here...
+      </p>
+
+      <div class="progress">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+
+    </div>
+
+    <!-- Stats -->
+    <div class="books-section" id="stats">
+
+      <h2>Reading Stats</h2>
+
+      <div class="stats-box">
+
+        <div class="stat">
+          <h3>Books Read</h3>
+          <p>12</p>
+        </div>
+
+        <div class="stat">
+          <h3>Reading Time</h3>
+          <p>24h 30m</p>
+        </div>
+
+        <div class="stat">
+          <h3>Current Streak</h3>
+          <p>7 Days</p>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Settings -->
+    <div class="books-section" id="settings">
+
+      <h2>Settings</h2>
+
+      <div class="reader-box">
+        <p>✔ Dark Mode</p>
+        <p>✔ Notification Settings</p>
+        <p>✔ Font Size</p>
+        <p>✔ Privacy Settings</p>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+
+document.getElementById("user").innerHTML =
+localStorage.getItem("booknestUser");
+
+let selectedBook="";
+
+function openBook(book){
+
+  selectedBook=book;
+
+  document.getElementById("bookTitle").innerHTML=book;
+
+  document.getElementById("bookContent").innerHTML=
+  "Chapter 1 : This is a sample reading content for "+book+
+  ". The reader mode helps users stay focused while reading. Continue reading to track your progress and improve your reading habit.";
+
+}
+
+let countdown;
+
+function startTimer(){
+
+  let minutes=document.getElementById("timeSelect").value;
+
+  let time=minutes*60;
+
+  clearInterval(countdown);
+
+  countdown=setInterval(function(){
+
+    let min=Math.floor(time/60);
+    let sec=time%60;
+
+    sec=sec<10 ? "0"+sec : sec;
+
+    document.getElementById("timer").innerHTML=min+":"+sec;
+
+    let progress=((minutes*60-time)/(minutes*60))*100;
+
+    document.getElementById("progressBar").style.width=
+    progress+"%";
+
+    time--;
+
+    if(time<0){
+      clearInterval(countdown);
+      alert("Reading Session Completed!");
+    }
+
+  },1000);
+
+}
+
+</script>
+
+</body>
+</html>
